@@ -18,6 +18,11 @@ orgs.newOrg('technology.tycho', 'eclipse-tycho') {
       default_workflow_permissions: "write",
     },
   },
+  secrets+: [
+      orgs.newOrgSecret('COPILOT_TOKEN') {
+      value: "pass:bots/technology.tycho/github.com/copilot-token",
+    },
+  ],
   _repositories+:: [
     orgs.newRepo('eclipse-tycho.github.io') {
       allow_merge_commit: true,
