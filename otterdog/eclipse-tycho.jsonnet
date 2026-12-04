@@ -23,6 +23,19 @@ orgs.newOrg('technology.tycho', 'eclipse-tycho') {
       value: "pass:bots/technology.tycho/github.com/copilot-token",
     },
   ],
+  actions_policies+: [
+    orgs.newOrgActionsPolicy('allow-pull-request-target') {
+      include_repo_names: [
+        "tycho"
+      ],
+      include_workflows: [
+        ".github/workflows/backport.yml"
+      ],
+      allowed_events: [
+        "pull_request_target"
+      ],
+    },
+  ],
   _repositories+:: [
     orgs.newRepo('eclipse-tycho.github.io') {
       allow_merge_commit: true,
